@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 0 Blueprint</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            /* Set width for the table of contents to be on the left side */
+            display: flex;
+            justify-content: flex-start;
+        }
+        #toc {
+            width: 250px;
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-right: 1px solid #ccc;
+        }
+        #toc h2 {
+            font-size: 18px;
+        }
+        #toc ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        #toc li {
+            margin: 10px 0;
+        }
+        #toc a {
+            text-decoration: none;
+            color: #333;
+        }
+        #toc a:hover {
+            text-decoration: underline;
+        }
+        .submenu {
+            display: none;
+            margin-left: 20px;
+        }
+        iframe {
+            flex: 1;
+            border: none;
+            width: 100%;
+        }
+    </style>
+    <script>
+        // Function to resize and reposition the table of contents window
+        function resizeTableOfContents() {
+            // Resize the current browser window
+            window.resizeTo(275, window.screen.height); // Resize to a width of 250px, height = screen height
+            window.moveTo(0, 0); // Position it on the far left of the screen
+        }
+
+        // Function to open external content in a new, positioned browser window
+        function openExternalPage(url) {
+            const width = window.screen.width - 275; // Remaining screen width for the new window
+            const height = window.screen.height;
+            const newWindow = window.open(url, 'newWindow', `width=${width},height=${height},left=320,top=0`);
+            newWindow.focus(); // Bring the new window to the front
+        }
+        
+        // Toggle Submenus
+        function toggleSubmenu(submenuId) {
+            const submenus = document.getElementsByClassName('submenu');
+            for (let submenu of submenus) {
+                submenu.style.display = 'none'; // Hide all submenus
+            }
+            const selectedSubmenu = document.getElementById(submenuId);
+            if (selectedSubmenu) {
+                selectedSubmenu.style.display = 'block'; // Show the selected submenu
+            }
+        }
+
+        // Resize Window on Load
+        window.onload = resizeTableOfContents;
+    </script>
+</head>
+<body>
+    <div id="toc">
+        <h2>Day 0 Blueprint</h2>
+        <ul>
+            <li><a href="javascript:void(0);"onclick="toggleSubmenu('forms-submenu')">Access/Request Forms</a></li>
+                <ul id="forms-submenu" class="submenu">
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/general/search/Property?aDocId=AD3AD05F-5BCE-44A8-BB2A-A565959EB490&aRepo=TV')">eLIMS Access</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/general/search/Property?aDocId=F7026821-3247-4088-8AF0-7B43F0EE7F08&aRepo=TV')">eLIMS E-Signature Access</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/general/search/Property?aDocId=51EABEC7-E42F-4C03-97CA-36E15D3EFEED&aRepo=TV')">EMS Access</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/general/search/Property?aDocId=DC1DD568-38B2-4C76-A267-6760912D6856&aRepo=TV')">IDP Access</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="javascript:void(0);" onclick="toggleSubmenu('calc-submenu')">Calculations</a>
+                <ul id="calc-submenu" class="submenu">
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/StandardUrl.aspx?DocNum=TV-WI-51947&Repository=TV')">Average and Standard Deviation Calculation for Enriched Cell Counts.html</a></li>
+                </ul>
+            </li>
+            <li><a href="javascript:void(0);" onclick="toggleSubmenu('links-submenu')">Essential Links</a></li>
+                <ul id="links-submenu" class="submenu">
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://jnj.sharepoint.com/:x:/r/teams/CAR-TManufacturingOPS/_layouts/15/Doc2.aspx?action=edit&sourcedoc=%7Bd7514f14-f5a4-449b-96bd-44caebf5c505%7D&wdOrigin=TEAMS-MAGLEV.undefined_ns.rwc&wdExp=TEAMS-TREATMENT&wdhostclicktime=1717790844519&web=1')">Day 0 Batch Review Tracker</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://elims.jnj.com/elims/logon.jsp')">eLIMS</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://curve.jnj.com/IntelexLogin/Intelex/User/SignIn?returnUrl=%2FIntelexLogin%2FIntelex%2FApplication%2FEHSIncidentMang%2FMasterIncident%2FForms%2FEHSIncidentMang_Master_Detail%2FCreate%3FEHSEventType%3Daf071dd6-0e36-4478-aa5e-8618038086fb')">Good Saves</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://idpprod.jnj.com/#/')">IDP</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://citrixapps.na.jnj.com/Citrix/appstore_naWeb/')">MES</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://s4.sap.legendbiotech.com/s4/')">S4</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://forms.office.com/r/ZyKDGS1KQy')">Safety Walk</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://jnj.csod.com/ui/lms-learner-home/home?tab_page_id=-200300006&tab_id=-1')">Summit</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/general')">Tru-Vault</a></li>
+                </ul>
+            </li>
+            <li><a href="javascript:void(0);" onclick="toggleSubmenu('guides-submenu')">Guides</a></li>
+                <ul id="guides-submenu" class="submenu">
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://jnj-my.sharepoint.com/:w:/p/kmobo_its/Eakd5GMiIypHnuIDyXaImyABasyz1zPBgTAb9VNrfuxi7g')">Day 0 NC-200</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://jnj-my.sharepoint.com/:b:/p/kmobo_its/Efc7VdtYufFOno-0GskSQjgBPERT6qpjuZagfGYOemES0w')">How to Check if an Aph is Released</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/StandardUrl.aspx?DocNum=TV-WI-18880&Repository=TV')">IDP Work Instructions</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://jnj-my.sharepoint.com/:b:/p/kmobo_its/ERAh5HsOLZ1Jhl102BjhicoBmrX7U-QN3aEUttpBIQtM0g')">Incubator Monthly Clean</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://jnj-my.sharepoint.com/:b:/p/kmobo_its/ETWXcQmPkOxAhx1B7CexkTkBZsLCwohUIWJy8JlgDkoU4g')">Manual Takeouts</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://jnj-my.sharepoint.com/:p:/p/kmobo_its/EaT0Ivcl__VCmsEev4o_ECUBYfFC_Ne1Aw6qpf46u7caAw?CID=3EE1750D-0FF8-49D7-9102-56B54D60572A&wdLOR=c57FE5DD6-907E-4895-9B83-EEFB35CC84D4')">MFG Reviews</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://jnj-my.sharepoint.com/:p:/p/kmobo_its/ERBbWaFuSiRMvN1EMGvU2bsBDHaxNy7RMUI_1UkYjRuq9w')">SAP</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="javascript:void(0);" onclick="toggleSubmenu('sops-submenu')">SOPs</a>
+                <ul id="sops-submenu" class="submenu">
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/StandardUrl.aspx?DocNum=TV-SOP-42810&Repository=TV')">Mobius</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/StandardUrl.aspx?DocNum=TV-SOP-41747&Repository=TV')">NC-200</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/StandardUrl.aspx?DocNum=TV-SOP-26047&Repository=TV')">Plasmatherm</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/StandardUrl.aspx?DocNum=TV-SOP-32726&Repository=TV')">Prodigy</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/StandardUrl.aspx?DocNum=TV-SOP-36567&Repository=TV')">Sealer</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/StandardUrl.aspx?DocNum=TV-SOP-41188&Repository=TV')">Terumo SCD IIB Welder</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/StandardUrl.aspx?DocNum=TV-SOP-23412&Repository=TV')">Terumo TSCD II Sterile Tube Welder</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="javascript:void(0);" onclick="toggleSubmenu('additionalsops-submenu')">SOPs (Additional)</a>
+                <ul id="additionalsops-submenu" class="submenu">
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/DocumentRender.aspx?Id=3427020:13.0&Repository=TV')">Bill of Testing</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/StandardUrl.aspx?DocNum=TV-SOP-30168&Repository=TV')">End to End Material SOP (Perform Goods Issue of CD4/CD8)</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/StandardUrl.aspx?DocNum=TV-SOP-30168&Repository=TV')">End to End Material SOP (SAP Transaction)</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/StandardUrl.aspx?DocNum=TV-SOP-35426&Repository=TV')">Set-Up Changeover (Workstation Line Clearance)</a></li>
+                    <li><a href="javascript:void(0);" onclick="openExternalPage('https://truvaultviewer.jnj.com/StandardUrl.aspx?DocNum=TV-FRM-64001&Repository=TV')">Work Station Planning Reference Form (Approved Workstation)</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <!--iFrame Content-->
+    <iframe id="contentFrame" name="content-frame"></iframe>
+    <script>
+        // HTML content to inject
+        const htmlContent = `
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Injected Page</title>
+                <style>
+                    body { font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+                    h1 { color: black; }
+                    .horizontal-list {
+                        list-style-type: none;
+                        padding: 25px;
+                        margin: 0;
+                        display: flex;
+                        justify-content: center;
+                        position: fixed;
+                        bottom: 0;
+                        left: 0;
+                        right: 0;
+                    }
+                    .horizontal-list li {
+                        margin: 0 25px;
+                    }
+                    .horizontal-list .name {
+                        font-weight: bold;
+                        font-size: 10pt;
+                    }
+                    .horizontal-list .title {
+                        font-size: 9pt;
+                    }
+                    .horizontal-list .email {
+                        font-size: 9pt;
+                    }
+                    a {
+                        font-size: 9pt;
+                    }
+                    .horizontal-list p {
+                        margin: 0;
+                        padding: 2.5px;
+                    }
+                </style>
+            </head>
+            <body>
+                <h1>Welcome to Day 0</h1>
+                </br>
+                </br>
+                </br>
+                <p>
+                    Here is compilation of useful tools that will help your onboarding to day 0.
+                    If you have any questions, feel free to ask any of the teams members, and we
+                    will be happy to help!
+                </p>
+
+                <ul class="horizontal-list">
+                    <li>
+                        <p class="name">Kenneth Pearson</p>
+                        <p class="title">Manager</p>
+                        <a href="mailto:kpearso3@its.jnj.com><p class="email">kpearso3@its.jnj.com</p></a>
+                    </li>
+                    <li>
+                        <p class="name">Daniel Pittaro</p>
+                        <p class="title">Supervisor</p>
+                        <a href="mailto:DPittaro@ITS.JNJ.com><p class="email">DPittaro@ITS.JNJ.com</p></a>
+                    </li>
+                    <li>
+                        <p class="name">Jose Maranon</p>
+                        <p class="title">Supervisor</p>
+                        <a href="mailto:jmaranon@its.jnj.com><p class="email">jmaranon@its.jnj.com</p></a>
+                    </li>
+                    <li>
+                        <p class="name">Rakesh Verma</p>
+                        <p class="title">Supervisor</p>
+                        <a href="mailto:rverma38@its.jnj.com><p class="email">rverma38@its.jnj.com</p></a>
+                    </li>
+                    <li>
+                        <p class="name">Regine Canuel</p>
+                        <p class="title">Supervisor</p>
+                        <a href="mailto:rcanuel@its.jnj.com><p class="email">rcanuel@its.jnj.com</p></a>
+                    </li>
+                    <li>
+                        <p class="name">Sunmee Koh</p>
+                        <p class="title">Supervisor</p>
+                        <a href="mailto:skoh4@its.jnj.com><p class="email">skoh4@its.jnj.com</p></a>
+                    </li>
+                </ul>
+            </body>
+            </html>
+        `;
+
+        // Get the iframe document and inject HTML
+        const iframe = document.getElementById('contentFrame');
+        const doc = iframe.contentWindow.document;
+        doc.open();
+        doc.write(htmlContent);
+        doc.close();
+    </script>
+
+
+</body>
+</html>
